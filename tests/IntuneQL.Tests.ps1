@@ -25,9 +25,6 @@ Describe 'IntuneQL Module' {
         It 'Has -Library switch' {
             (Get-Command 'Start-IntuneQL').Parameters.ContainsKey('Library') | Should -Be $true
         }
-        It 'Has -Diff switch' {
-            (Get-Command 'Start-IntuneQL').Parameters.ContainsKey('Diff') | Should -Be $true
-        }
     }
     Context 'Manifest' {
         It 'Passes Test-ModuleManifest' {

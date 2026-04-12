@@ -15,7 +15,7 @@ jobs:
       - run: cd tui && go vet ./...
       - uses: golangci/golangci-lint-action@v6
         with:
-          version: latest
+          version: v2.1
           working-directory: tui
 
   ps-lint:
