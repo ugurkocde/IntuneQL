@@ -51,11 +51,12 @@ jobs:
         env:
           PSGALLERY_KEY: ${{ secrets.PSGALLERY_KEY }}
         run: |
+          $ErrorActionPreference = 'Stop'
           try {
-            Publish-Module -Path ./IntuneQL -NuGetApiKey $env:PSGALLERY_KEY -Verbose -Force
+            Publish-Module -Path ./IntuneQL -NuGetApiKey $env:PSGALLERY_KEY -Verbose -Force -ErrorAction Stop
             Write-Host "Published to PowerShell Gallery successfully." -ForegroundColor Green
           } catch {
-            if ($_.Exception.Message -match 'already exists') {
+            if ($_.Exception.Message -match 'already available|already exists') {
               Write-Host "Version already published to PowerShell Gallery -- skipping." -ForegroundColor Yellow
             } else {
               throw
