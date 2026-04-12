@@ -4,14 +4,16 @@ linters:
     - errcheck
     - govet
     - staticcheck
-    - gofmt
-    - goimports
     - gocritic
     - exhaustive
     - noctx
   settings:
     errcheck:
       check-type-assertions: true
+formatters:
+  enable:
+    - gofmt
+    - goimports
 run:
   timeout: 5m
   tests: true
