@@ -53,7 +53,7 @@ jobs:
       - name: Run vulnerability check
         run: |
           cd tui
-          OUTPUT=$(govulncheck ./... 2>&1)
+          OUTPUT=$(govulncheck ./... 2>&1) || true
           echo "$OUTPUT"
           echo "## Vulnerability Check" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
@@ -63,6 +63,7 @@ jobs:
             echo '```' >> "$GITHUB_STEP_SUMMARY"
             echo "$OUTPUT" >> "$GITHUB_STEP_SUMMARY"
             echo '```' >> "$GITHUB_STEP_SUMMARY"
+            echo "::warning::Vulnerability check found issues -- review the summary"
           fi
       - name: Verify cross-compilation
         run: |

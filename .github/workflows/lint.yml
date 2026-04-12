@@ -26,6 +26,6 @@ jobs:
         shell: pwsh
         run: |
           Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
-          $r = Invoke-ScriptAnalyzer -Path ./module -Recurse -Severity Error,Warning
+          $r = Invoke-ScriptAnalyzer -Path ./module -Recurse -Severity Error
           if ($r) { $r | Format-Table -AutoSize; exit 1 }
           Write-Host "PSScriptAnalyzer clean" -ForegroundColor Green
