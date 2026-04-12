@@ -117,7 +117,7 @@ func SignOut() {
 		os.Remove(path)
 	}
 	// Disconnect MgGraph session (best-effort, ignore errors).
-	runPowerShell("Import-Module Microsoft.Graph.Authentication -ErrorAction SilentlyContinue; Disconnect-MgGraph -ErrorAction SilentlyContinue")
+	_, _ = runPowerShell("Import-Module Microsoft.Graph.Authentication -ErrorAction SilentlyContinue; Disconnect-MgGraph -ErrorAction SilentlyContinue")
 	// Clear the MSAL persistent token cache. Without this, Connect-MgGraph
 	// silently reuses cached refresh tokens and skips the browser prompt.
 	clearMSALCache()
@@ -177,7 +177,7 @@ func ClearCache() (string, error) {
 	configData, configErr := os.ReadFile(configPath)
 
 	// Disconnect MgGraph session before clearing.
-	runPowerShell("Import-Module Microsoft.Graph.Authentication -ErrorAction SilentlyContinue; Disconnect-MgGraph -ErrorAction SilentlyContinue")
+	_, _ = runPowerShell("Import-Module Microsoft.Graph.Authentication -ErrorAction SilentlyContinue; Disconnect-MgGraph -ErrorAction SilentlyContinue")
 
 	if err := os.RemoveAll(dir); err != nil {
 		return dir, fmt.Errorf("failed to remove %s: %w", dir, err)
@@ -344,7 +344,7 @@ if (-not $token) { throw 'Failed to obtain access token' }
 		AuthMethod:  "msgraph",
 	}
 
-	saveAuthState(state) // non-fatal if it fails
+	_ = saveAuthState(state) // non-fatal if it fails
 	return state, nil
 }
 

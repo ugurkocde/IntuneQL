@@ -759,7 +759,7 @@ func (m Model) Update(msg tea.Msg) (tea.Model, tea.Cmd) {
 			tab := m.wm.ActiveTab()
 			if tab != nil && tab.QueryState.Resource != "" {
 				url := tab.QueryState.BuildURL()
-				query.CopyToClipboard(url)
+				_ = query.CopyToClipboard(url)
 				return m, func() tea.Msg {
 					return StatusMsg{Text: "URL copied to clipboard", Level: "success"}
 				}
@@ -1252,7 +1252,7 @@ func (m Model) handleResultsKey(msg tea.KeyPressMsg, key string) (tea.Model, tea
 		// Copy URL to clipboard from results view.
 		tab := m.wm.ActiveTab()
 		if tab != nil && tab.QueryState.Resource != "" {
-			query.CopyToClipboard(tab.QueryState.BuildURL())
+			_ = query.CopyToClipboard(tab.QueryState.BuildURL())
 			return m, func() tea.Msg {
 				return StatusMsg{Text: "URL copied to clipboard", Level: "success"}
 			}
@@ -1288,7 +1288,7 @@ func (m Model) handleQueryModeKey(msg tea.KeyPressMsg) (tea.Model, tea.Cmd) {
 		case "c":
 			tab := m.wm.ActiveTab()
 			if tab != nil && tab.QueryState.Resource != "" {
-				query.CopyToClipboard(tab.QueryState.BuildURL())
+				_ = query.CopyToClipboard(tab.QueryState.BuildURL())
 				return m, func() tea.Msg {
 					return StatusMsg{Text: "URL copied to clipboard", Level: "success"}
 				}

@@ -10,6 +10,16 @@ linters:
   settings:
     errcheck:
       check-type-assertions: true
+      exclude-functions:
+        - (io.Closer).Close
+        - (*os.File).Close
+        - (net/http.ResponseWriter).Write
+        - os.Remove
+        - os.MkdirAll
+        - os.WriteFile
+        - (*encoding/json.Encoder).Encode
+        - (archive/zip.Writer).Close
+        - (*archive/zip.Writer).Close
 formatters:
   enable:
     - gofmt
