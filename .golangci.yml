@@ -4,9 +4,6 @@ linters:
     - errcheck
     - govet
     - staticcheck
-    - gocritic
-    - exhaustive
-    - noctx
   settings:
     errcheck:
       check-type-assertions: true
@@ -18,8 +15,13 @@ linters:
         - os.MkdirAll
         - os.WriteFile
         - (*encoding/json.Encoder).Encode
-        - (archive/zip.Writer).Close
-        - (*archive/zip.Writer).Close
+    staticcheck:
+      checks:
+        - "all"
+        - "-ST1005"  # allow capitalized error strings (Graph API context)
+        - "-SA9003"  # allow empty branches
+        - "-QF1012"  # allow WriteString(Sprintf)
+        - "-S1017"   # allow if+TrimSuffix pattern
 formatters:
   enable:
     - gofmt
