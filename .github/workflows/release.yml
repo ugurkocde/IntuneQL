@@ -51,7 +51,16 @@ jobs:
         env:
           PSGALLERY_KEY: ${{ secrets.PSGALLERY_KEY }}
         run: |
-          Publish-Module -Path ./IntuneQL -NuGetApiKey $env:PSGALLERY_KEY -Verbose -Force
+          try {
+            Publish-Module -Path ./IntuneQL -NuGetApiKey $env:PSGALLERY_KEY -Verbose -Force
+            Write-Host "Published to PowerShell Gallery successfully." -ForegroundColor Green
+          } catch {
+            if ($_.Exception.Message -match 'already exists') {
+              Write-Host "Version already published to PowerShell Gallery -- skipping." -ForegroundColor Yellow
+            } else {
+              throw
+            }
+          }
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
