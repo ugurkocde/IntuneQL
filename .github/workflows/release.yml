@@ -32,6 +32,14 @@ jobs:
           Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
           $r = Invoke-ScriptAnalyzer -Path ./module -Recurse -Severity Error
           if ($r) { $r | Format-Table; exit 1 }
+      - name: Install module dependencies
+        shell: pwsh
+        run: |
+          Install-Module Microsoft.Graph.Authentication -Force -Scope CurrentUser -AllowClobber -Repository PSGallery
+      - name: Validate module manifest
+        shell: pwsh
+        run: |
+          Test-ModuleManifest -Path ./module/IntuneQL.psd1 -Verbose
       - name: Publish to PowerShell Gallery
         shell: pwsh
         env:
