@@ -40,12 +40,32 @@ jobs:
         shell: pwsh
         run: |
           Test-ModuleManifest -Path ./module/IntuneQL.psd1 -Verbose
+      - name: Debug module structure
+        shell: pwsh
+        run: |
+          Write-Host "Module contents:"
+          Get-ChildItem -Path ./module -Recurse | ForEach-Object { Write-Host $_.FullName }
+          Write-Host ""
+          Write-Host "Manifest content:"
+          Get-Content ./module/IntuneQL.psd1
+          Write-Host ""
+          Write-Host "Test-ModuleManifest detailed:"
+          $m = Test-ModuleManifest -Path ./module/IntuneQL.psd1
+          $m | Format-List *
       - name: Publish to PowerShell Gallery
         shell: pwsh
         env:
           PSGALLERY_KEY: ${{ secrets.PSGALLERY_KEY }}
         run: |
-          Publish-Module -Path ./module -NuGetApiKey $env:PSGALLERY_KEY -Verbose
+          $ErrorActionPreference = 'Stop'
+          try {
+            Publish-Module -Path ./module -NuGetApiKey $env:PSGALLERY_KEY -Verbose -Force
+          } catch {
+            Write-Host "Error details: $_"
+            Write-Host "Exception: $($_.Exception.Message)"
+            Write-Host "Inner: $($_.Exception.InnerException)"
+            throw
+          }
       - name: GitHub Release
         uses: softprops/action-gh-release@v2
         with:
