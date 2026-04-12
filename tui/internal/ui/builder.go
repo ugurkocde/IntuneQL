@@ -3,8 +3,8 @@ package ui
 import (
 	"strings"
 
-	tea "charm.land/bubbletea/v2"
 	"charm.land/bubbles/v2/textinput"
+	tea "charm.land/bubbletea/v2"
 	"charm.land/lipgloss/v2"
 
 	"github.com/ugurkocde/IntuneQL/internal/query"
@@ -73,8 +73,8 @@ func NewBuilder() BuilderModel {
 	ti.SetStyles(styles)
 
 	return BuilderModel{
-		state:    query.DefaultState(),
-		section:  SectionSelect,
+		state:      query.DefaultState(),
+		section:    SectionSelect,
 		valueInput: ti,
 	}
 }

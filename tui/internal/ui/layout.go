@@ -43,24 +43,24 @@ const (
 // LayoutModel holds references to all sub-components for composition.
 // This is the central struct that the app model populates.
 type LayoutModel struct {
-	Sidebar   SidebarModel
-	Navigator NavigatorModel
-	Builder   BuilderModel
-	Output    OutputModel
-	Results   ResultsModel
-	Library   LibraryModel
-	Workspace WorkspaceModel
-	StatusBar StatusBarModel
-	CmdLine   CmdLineModel
-	Help      HelpModel
-	AIBar     AIBarModel
+	Sidebar      SidebarModel
+	Navigator    NavigatorModel
+	Builder      BuilderModel
+	Output       OutputModel
+	Results      ResultsModel
+	Library      LibraryModel
+	Workspace    WorkspaceModel
+	StatusBar    StatusBarModel
+	CmdLine      CmdLineModel
+	Help         HelpModel
+	AIBar        AIBarModel
 	Export       ExportModel
 	RowDetail    RowDetailModel
 	TabMenu      TabMenuModel
 	ActionPicker ActionPickerModel
 	BulkProgress BulkProgressModel
 	History      HistoryModel
-	ShowResults bool // when true, results replace the builder pane
+	ShowResults  bool // when true, results replace the builder pane
 
 	// Tabs for the top bar.
 	Tabs      []WorkspaceTab
@@ -76,31 +76,31 @@ type LayoutModel struct {
 	// Mouse drag state.
 	Dragging     DragTarget
 	DragStartX   int
-	DragStartW   int // width at drag start
+	DragStartW   int        // width at drag start
 	HoverDivider DragTarget // which divider the mouse is hovering over
 }
 
 // NewLayout creates a LayoutModel with all sub-components initialized.
 func NewLayout() LayoutModel {
 	return LayoutModel{
-		Sidebar:   NewSidebar(),
-		Builder:   NewBuilder(),
-		Output:    NewOutput(),
-		Results:   NewResults(),
-		Library:   NewLibrary(),
-		Workspace: NewWorkspace(),
-		StatusBar: NewStatusBar(),
-		CmdLine:   NewCmdLine(),
-		Help:      NewHelp(),
-		AIBar:     NewAIBar(),
+		Sidebar:      NewSidebar(),
+		Builder:      NewBuilder(),
+		Output:       NewOutput(),
+		Results:      NewResults(),
+		Library:      NewLibrary(),
+		Workspace:    NewWorkspace(),
+		StatusBar:    NewStatusBar(),
+		CmdLine:      NewCmdLine(),
+		Help:         NewHelp(),
+		AIBar:        NewAIBar(),
 		Export:       NewExport(),
 		RowDetail:    NewRowDetail(),
 		TabMenu:      NewTabMenu(),
 		ActionPicker: NewActionPicker(),
 		BulkProgress: NewBulkProgress(),
 		History:      NewHistory(),
-		SidebarW:  SidebarWidth,
-		OutputW:   OutputWidth,
+		SidebarW:     SidebarWidth,
+		OutputW:      OutputWidth,
 	}
 }
 
@@ -388,11 +388,6 @@ func RenderAuthModal(message string, width, height int) string {
 }
 
 // --- Tab bar ---
-
-var appVersion string
-
-// SetAppVersion sets the version displayed in the tab bar.
-func SetAppVersion(v string) { appVersion = v }
 
 func renderTabBar(tabs []WorkspaceTab, activeIdx int, width int) string {
 	var parts []string

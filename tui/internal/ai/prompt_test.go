@@ -82,10 +82,10 @@ func TestParseQueryState(t *testing.T) {
 	s := testSchema()
 
 	tests := []struct {
-		name      string
-		response  string
-		wantErr   string // substring expected in error; empty means no error
-		validate  func(t *testing.T, st *query.State)
+		name     string
+		response string
+		wantErr  string // substring expected in error; empty means no error
+		validate func(t *testing.T, st *query.State)
 	}{
 		{
 			name: "valid JSON with known resource",
@@ -206,12 +206,12 @@ func TestParseQueryState(t *testing.T) {
 			wantErr: "invalid",
 		},
 		{
-			name:    "error: malformed JSON",
+			name:     "error: malformed JSON",
 			response: `{not json at all`,
-			wantErr: "invalid JSON",
+			wantErr:  "invalid JSON",
 		},
 		{
-			name: "code fence stripping: json tag",
+			name:     "code fence stripping: json tag",
 			response: "```json\n{\"resource\": \"mobileApps\", \"selectedProps\": [\"displayName\"], \"filters\": []}\n```",
 			validate: func(t *testing.T, st *query.State) {
 				if st.Resource != "mobileApps" {
@@ -220,7 +220,7 @@ func TestParseQueryState(t *testing.T) {
 			},
 		},
 		{
-			name: "code fence stripping: no lang tag",
+			name:     "code fence stripping: no lang tag",
 			response: "```\n{\"resource\": \"mobileApps\", \"selectedProps\": [\"displayName\"], \"filters\": []}\n```",
 			validate: func(t *testing.T, st *query.State) {
 				if st.Resource != "mobileApps" {

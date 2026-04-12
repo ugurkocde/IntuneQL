@@ -28,10 +28,10 @@ type ExportCancelMsg struct{}
 
 // exportOption pairs a format with display labels.
 type exportOption struct {
-	format  ExportFormat
-	key     string
-	label   string
-	hint    string
+	format ExportFormat
+	key    string
+	label  string
+	hint   string
 }
 
 var exportOptions = []exportOption{

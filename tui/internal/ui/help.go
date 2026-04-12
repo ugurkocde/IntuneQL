@@ -12,9 +12,9 @@ type HelpToggleMsg struct{}
 
 // HelpModel is the help overlay showing all keybindings.
 type HelpModel struct {
-	active   bool
-	width    int
-	height   int
+	active    bool
+	width     int
+	height    int
 	scrollOff int
 }
 

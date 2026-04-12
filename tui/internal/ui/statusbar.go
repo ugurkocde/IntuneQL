@@ -164,31 +164,16 @@ func (m StatusBarModel) View() string {
 	return lipgloss.NewStyle().Background(ColorSurface).Width(m.width).Render(bar)
 }
 
-func (m StatusBarModel) renderAuth() string {
-	switch m.authState {
-	case AuthConnected:
-		user := m.authUser
-		if user == "" {
-			user = "Connected"
-		}
-		return lipgloss.NewStyle().Foreground(ColorGreen).Background(ColorBg).Render("● " + user)
-	case AuthConnecting:
-		return lipgloss.NewStyle().Foreground(ColorAmber).Background(ColorBg).Render("Authenticating...")
-	default:
-		return lipgloss.NewStyle().Foreground(ColorDim).Background(ColorBg).Render("Not connected")
-	}
-}
-
 // --- Setters ---
 
 func (m *StatusBarModel) SetWidth(w int)           { m.width = w }
 func (m *StatusBarModel) SetMode(mode string)      { m.mode = mode }
 func (m *StatusBarModel) SetResource(r string)     { m.resource = r }
-func (m *StatusBarModel) SetPropCount(n int)        { m.propCnt = n }
-func (m *StatusBarModel) SetFilterCount(n int)      { m.filterCnt = n }
-func (m *StatusBarModel) SetAuthState(a AuthState)  { m.authState = a }
-func (m *StatusBarModel) SetAuthUser(u string)      { m.authUser = u }
-func (m *StatusBarModel) SetAIState(s AIState)      { m.aiState = s }
+func (m *StatusBarModel) SetPropCount(n int)       { m.propCnt = n }
+func (m *StatusBarModel) SetFilterCount(n int)     { m.filterCnt = n }
+func (m *StatusBarModel) SetAuthState(a AuthState) { m.authState = a }
+func (m *StatusBarModel) SetAuthUser(u string)     { m.authUser = u }
+func (m *StatusBarModel) SetAIState(s AIState)     { m.aiState = s }
 func (m *StatusBarModel) SetMessage(text, level string) {
 	m.message = text
 	m.messageLevel = level

@@ -135,7 +135,7 @@ func (s *State) BuildSelect() string {
 }
 
 // quoteODataString wraps a value in OData single-quotes, escaping embedded
-// single quotes per the OData standard (' -> '').
+// single quotes per the OData standard (' -> ”).
 func quoteODataString(val string) string {
 	if len(val) >= 2 && val[0] == '\'' && val[len(val)-1] == '\'' {
 		return val

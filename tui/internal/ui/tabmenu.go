@@ -108,7 +108,7 @@ func (m TabMenuModel) View() string {
 		key := lipgloss.NewStyle().
 			Foreground(ColorGreen).
 			Background(ColorSurface).
-			Render("["+item.key+"]")
+			Render("[" + item.key + "]")
 		label := s.Foreground(ColorPrimary).Render(item.label)
 		sp := lipgloss.NewStyle().Background(ColorSurface).Render(" ")
 		lines = append(lines, key+sp+label)

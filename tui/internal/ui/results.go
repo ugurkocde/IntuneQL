@@ -38,7 +38,7 @@ type ResultsModel struct {
 	filter    string
 	filtering bool
 	filtered  []map[string]interface{} // subset matching filter
-	selected  map[string]bool           // row keys of selected rows (survives filter changes)
+	selected  map[string]bool          // row keys of selected rows (survives filter changes)
 	resource  string
 	rowCount  int
 	runAt     time.Time

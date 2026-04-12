@@ -75,7 +75,7 @@ type libRow struct {
 	kind    libRowKind
 	label   string
 	nodeIdx int
-	qIdx    int        // index into libNode.queries (only for query rows)
+	qIdx    int         // index into libNode.queries (only for query rows)
 	query   *SavedQuery // nil for category rows
 }
 

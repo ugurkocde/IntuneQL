@@ -51,7 +51,7 @@ type navNode struct {
 type NavigatorModel struct {
 	schema    *schema.Schema
 	nodes     []navNode
-	cursor    int  // flat cursor index across all visible rows
+	cursor    int // flat cursor index across all visible rows
 	focused   bool
 	width     int
 	height    int

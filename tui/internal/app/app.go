@@ -78,9 +78,7 @@ type historyLoadedMsg struct {
 }
 
 // saveWorkspaceMsg is sent internally after workspace save completes.
-type saveWorkspaceMsg struct {
-	err error
-}
+type saveWorkspaceMsg struct{}
 
 // updateAvailableMsg is sent when a newer version of IntuneQL is found.
 type updateAvailableMsg struct {
@@ -148,8 +146,6 @@ func New(s *schema.Schema, aiClient *ai.Client, version string, authScopes []str
 
 	layout := ui.NewLayout()
 	layout.Navigator = ui.NewNavigator(s)
-	ui.SetAppVersion(version)
-
 	// Initialize sidebar.
 	layout.Sidebar.SetVersion(version)
 	layout.Sidebar.SetActiveMode(ui.SidebarQuery)
@@ -1602,20 +1598,6 @@ func (m Model) loadHistory() tea.Cmd {
 // ---------------------------------------------------------------------------
 // AI query generation
 // ---------------------------------------------------------------------------
-
-func (m Model) toggleAIBar() (Model, tea.Cmd) {
-	if m.layout.AIBar.IsActive() {
-		cmd := m.layout.AIBar.SetActive(false)
-		return m, cmd
-	}
-	if m.aiClient == nil || !m.aiAvailable {
-		cmd := m.layout.AIBar.SetActive(true)
-		m.layout.AIBar.SetError("Ollama not detected at " + ollamaEndpoint(m.aiClient))
-		return m, cmd
-	}
-	cmd := m.layout.AIBar.SetActive(true)
-	return m, cmd
-}
 
 func (m Model) generateAIQuery(input string) tea.Cmd {
 	client := m.aiClient

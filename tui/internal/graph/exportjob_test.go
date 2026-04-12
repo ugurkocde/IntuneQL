@@ -189,8 +189,8 @@ func TestDownloadExportResult_ZipExtraction(t *testing.T) {
 	if err != nil {
 		t.Fatalf("failed to create zip entry: %v", err)
 	}
-	fw.Write([]byte(csvContent))
-	zw.Close()
+	_, _ = fw.Write([]byte(csvContent))
+	_ = zw.Close()
 
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Write(buf.Bytes())

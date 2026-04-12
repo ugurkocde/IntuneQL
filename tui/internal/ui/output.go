@@ -21,12 +21,12 @@ const OutputWidth = 38
 
 // OutputModel is the right pane showing URL preview, schema info, and permissions.
 type OutputModel struct {
-	resource   *schema.Resource
-	state      query.State
-	focused    bool
-	width      int
-	height     int
-	scrollOff  int
+	resource  *schema.Resource
+	state     query.State
+	focused   bool
+	width     int
+	height    int
+	scrollOff int
 }
 
 // NewOutput creates a new OutputModel.
@@ -56,7 +56,7 @@ func (m OutputModel) Update(msg tea.Msg) (OutputModel, tea.Cmd) {
 			// Copy raw URL to clipboard.
 			if m.state.Resource != "" {
 				url := m.state.BuildURL()
-				clipboard.WriteAll(url)
+				_ = clipboard.WriteAll(url)
 				return m, func() tea.Msg { return OutputCopiedMsg{Text: "URL copied to clipboard"} }
 			}
 		case "p":
@@ -284,7 +284,7 @@ func renderColoredURL(url string, maxWidth int) []string {
 			} else if strings.HasPrefix(key, "$") {
 				paramLine = keyStyle.Render(key+"=") + valStyle.Render(val)
 			} else {
-				paramLine = dimStyle.Render(key+"="+val)
+				paramLine = dimStyle.Render(key + "=" + val)
 			}
 
 			// Wrap long parameter lines.

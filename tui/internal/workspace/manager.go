@@ -17,11 +17,11 @@ const (
 
 // Tab represents a single workspace tab with its own query state and results.
 type Tab struct {
-	ID        string                   `json:"id"`
-	Name      string                   `json:"name"`
-	QueryState query.State             `json:"queryState"`
-	Results   []map[string]interface{} `json:"-"` // not persisted
-	ResultsAt time.Time                `json:"-"` // not persisted
+	ID         string                   `json:"id"`
+	Name       string                   `json:"name"`
+	QueryState query.State              `json:"queryState"`
+	Results    []map[string]interface{} `json:"-"` // not persisted
+	ResultsAt  time.Time                `json:"-"` // not persisted
 }
 
 // Manager manages the collection of workspace tabs.
