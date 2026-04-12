@@ -1,0 +1,45 @@
+name: Release
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    env:
+      TAG_NAME: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+      - name: Build release binaries
+        run: |
+          cd tui && mkdir -p ../module/bin
+          GOOS=windows GOARCH=amd64 go build -ldflags="-s -w -X main.version=${TAG_NAME}" -o ../module/bin/intuneql-windows-amd64.exe .
+          GOOS=darwin  GOARCH=amd64 go build -ldflags="-s -w -X main.version=${TAG_NAME}" -o ../module/bin/intuneql-darwin-amd64 .
+          GOOS=darwin  GOARCH=arm64 go build -ldflags="-s -w -X main.version=${TAG_NAME}" -o ../module/bin/intuneql-darwin-arm64 .
+          GOOS=linux   GOARCH=amd64 go build -ldflags="-s -w -X main.version=${TAG_NAME}" -o ../module/bin/intuneql-linux-amd64 .
+      - name: Stamp version into psd1
+        shell: pwsh
+        run: |
+          $v = $env:TAG_NAME.TrimStart('v')
+          (Get-Content module/IntuneQL.psd1) -replace "ModuleVersion\s*=\s*'[^']*'","ModuleVersion = '$v'" |
+            Set-Content module/IntuneQL.psd1
+      - name: Final PSScriptAnalyzer check
+        shell: pwsh
+        run: |
+          Install-Module PSScriptAnalyzer -Force -Scope CurrentUser
+          $r = Invoke-ScriptAnalyzer -Path ./module -Recurse -Severity Error
+          if ($r) { $r | Format-Table; exit 1 }
+      - name: Publish to PowerShell Gallery
+        shell: pwsh
+        env:
+          PSGALLERY_KEY: ${{ secrets.PSGALLERY_KEY }}
+        run: |
+          Publish-Module -Path ./module -NuGetApiKey $env:PSGALLERY_KEY -Verbose
+      - name: GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: module/bin/*

@@ -1,0 +1,96 @@
+name: Test
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  go-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+      - name: Verify module integrity
+        run: cd tui && go mod verify
+      - name: Run tests
+        run: cd tui && go test -v -race -coverprofile=coverage.out ./... 2>&1 | tee test-output.txt
+      - name: Test summary
+        if: always()
+        run: |
+          cd tui
+          echo "## Test Results" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          PASSED=$(grep -c "^--- PASS" test-output.txt || true)
+          FAILED=$(grep -c "^--- FAIL" test-output.txt || true)
+          echo "| Status | Count |" >> "$GITHUB_STEP_SUMMARY"
+          echo "|--------|-------|" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Passed | ${PASSED} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| Failed | ${FAILED} |" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+      - name: Coverage summary
+        run: |
+          cd tui
+          echo "## Coverage" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          go tool cover -func=coverage.out | grep -E "^(total:|.*\s+[0-9])" | tail -20 >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          TOTAL=$(go tool cover -func=coverage.out | grep total: | awk '{print substr($3, 1, length($3)-1)}')
+          echo "**Total: ${TOTAL}%**" >> "$GITHUB_STEP_SUMMARY"
+      - name: Check coverage threshold
+        run: |
+          cd tui
+          TOTAL=$(go tool cover -func=coverage.out | grep total: | awk '{print substr($3, 1, length($3)-1)}')
+          if (( $(echo "$TOTAL < 15" | bc -l) )); then
+            echo "::error::Coverage ${TOTAL}% is below the 15% threshold"
+            exit 1
+          fi
+      - name: Install govulncheck
+        run: go install golang.org/x/vuln/cmd/govulncheck@latest
+      - name: Run vulnerability check
+        run: |
+          cd tui
+          OUTPUT=$(govulncheck ./... 2>&1)
+          echo "$OUTPUT"
+          echo "## Vulnerability Check" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          if echo "$OUTPUT" | grep -q "No vulnerabilities found"; then
+            echo "No vulnerabilities found." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+            echo "$OUTPUT" >> "$GITHUB_STEP_SUMMARY"
+            echo '```' >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Verify cross-compilation
+        run: |
+          cd tui
+          GOOS=windows GOARCH=amd64 go build -o /dev/null .
+          GOOS=darwin GOARCH=arm64 go build -o /dev/null .
+
+  pester:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+      - run: cd tui && go build -o ../module/bin/intuneql-windows-amd64.exe .
+      - name: Pester
+        shell: pwsh
+        run: |
+          Install-Module Pester -Force -Scope CurrentUser -MinimumVersion 5.0.0
+          $cfg = New-PesterConfiguration
+          $cfg.Run.Path = './tests/IntuneQL.Tests.ps1'
+          $cfg.Output.Verbosity = 'Detailed'
+          $cfg.TestResult.Enabled = $true
+          $cfg.TestResult.OutputPath = 'TestResults.xml'
+          Invoke-Pester -Configuration $cfg
+          if ($LASTEXITCODE -ne 0) { exit 1 }
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pester-results
+          path: TestResults.xml

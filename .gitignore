@@ -1,0 +1,23 @@
+# Compiled binaries (built in CI)
+module/bin/
+
+# Local Claude Code settings
+.claude/
+
+# Playwright MCP state
+.playwright-mcp/
+
+# Development task tracking
+tasks/
+
+# Spec document (internal)
+intuneql-spec.md
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Go
+tui/vendor/
+tui/intuneql
+*.out

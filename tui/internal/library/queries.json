@@ -1,0 +1,2777 @@
+{
+  "version": "1.0",
+  "queries": [
+    {
+      "id": "noncompliant-windows",
+      "name": "Non-compliant Windows devices",
+      "description": "All Windows devices currently out of compliance",
+      "category": "Compliance",
+      "tags": [
+        "compliance",
+        "windows",
+        "noncompliant"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "complianceState",
+          "osVersion",
+          "userPrincipalName",
+          "lastSyncDateTime"
+        ],
+        "filters": [
+          {
+            "property": "operatingSystem",
+            "operator": "eq",
+            "value": {
+              "raw": "'Windows'"
+            }
+          },
+          {
+            "property": "complianceState",
+            "operator": "eq",
+            "value": {
+              "raw": "'noncompliant'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "stale-devices-30d",
+      "name": "Devices not synced in 30 days",
+      "description": "Devices that haven't checked in with Intune for 30+ days",
+      "category": "Devices",
+      "tags": [
+        "stale",
+        "sync",
+        "housekeeping"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "lastSyncDateTime",
+          "userPrincipalName",
+          "operatingSystem",
+          "managedDeviceOwnerType"
+        ],
+        "filters": [
+          {
+            "property": "lastSyncDateTime",
+            "operator": "le",
+            "value": {
+              "isRelative": true,
+              "relativeN": 30,
+              "relativeUnit": "d"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "corporate-ios-ade",
+      "name": "Corporate-owned iOS devices (ADE)",
+      "description": "All corporate-owned iOS devices enrolled via Apple DEP/ADE",
+      "category": "Devices",
+      "tags": [
+        "ios",
+        "corporate",
+        "ade",
+        "dep",
+        "apple"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "osVersion",
+          "serialNumber",
+          "userPrincipalName",
+          "enrolledDateTime"
+        ],
+        "filters": [
+          {
+            "property": "operatingSystem",
+            "operator": "eq",
+            "value": {
+              "raw": "'iOS'"
+            }
+          },
+          {
+            "property": "managedDeviceOwnerType",
+            "operator": "eq",
+            "value": {
+              "raw": "'company'"
+            }
+          },
+          {
+            "property": "deviceEnrollmentType",
+            "operator": "eq",
+            "value": {
+              "raw": "'appleBulkWithUser'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "autopilot-by-grouptag",
+      "name": "All Autopilot devices",
+      "description": "All Windows Autopilot registered devices with serial number, group tag, and enrollment state",
+      "category": "Autopilot",
+      "tags": [
+        "autopilot",
+        "grouptag",
+        "windows",
+        "devices"
+      ],
+      "state": {
+        "resource": "windowsAutopilotDeviceIdentities",
+        "selectedProps": [
+          "id",
+          "serialNumber",
+          "model",
+          "manufacturer",
+          "groupTag",
+          "enrollmentState",
+          "lastContactedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "encrypted-devices",
+      "name": "Unencrypted managed devices",
+      "description": "Devices where storage encryption is not enabled",
+      "category": "Compliance",
+      "tags": [
+        "encryption",
+        "security",
+        "compliance"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "osVersion",
+          "isEncrypted",
+          "userPrincipalName"
+        ],
+        "filters": [
+          {
+            "property": "isEncrypted",
+            "operator": "eq",
+            "value": {
+              "raw": "false"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "jailbroken-devices",
+      "name": "Jailbroken or rooted devices",
+      "description": "All devices detected as jailbroken or rooted",
+      "category": "Compliance",
+      "tags": [
+        "jailbreak",
+        "root",
+        "security",
+        "ios",
+        "android"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "jailBroken",
+          "userPrincipalName",
+          "lastSyncDateTime"
+        ],
+        "filters": [
+          {
+            "property": "jailBroken",
+            "operator": "eq",
+            "value": {
+              "raw": "'True'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "personal-devices",
+      "name": "Personal (BYOD) devices",
+      "description": "All personally-owned enrolled devices",
+      "category": "Devices",
+      "tags": [
+        "byod",
+        "personal",
+        "ownership"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "managedDeviceOwnerType",
+          "userPrincipalName",
+          "enrolledDateTime"
+        ],
+        "filters": [
+          {
+            "property": "managedDeviceOwnerType",
+            "operator": "eq",
+            "value": {
+              "raw": "'personal'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "devices-by-os-version",
+      "name": "Windows devices below specific OS version",
+      "description": "Find Windows devices not yet on a target build -- edit filter value",
+      "category": "Devices",
+      "tags": [
+        "windows",
+        "osversion",
+        "patch"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "osVersion",
+          "userPrincipalName",
+          "lastSyncDateTime"
+        ],
+        "filters": [
+          {
+            "property": "operatingSystem",
+            "operator": "eq",
+            "value": {
+              "raw": "'Windows'"
+            }
+          },
+          {
+            "property": "osVersion",
+            "operator": "lt",
+            "value": {
+              "raw": "'10.0.22631'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "compliance-policy-list",
+      "name": "All compliance policies",
+      "description": "List all device compliance policies in the tenant",
+      "category": "Compliance",
+      "tags": [
+        "compliance",
+        "policy"
+      ],
+      "state": {
+        "resource": "deviceCompliancePolicies",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "createdDateTime",
+          "lastModifiedDateTime",
+          "version"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "configuration-policies-windows",
+      "name": "Windows configuration policies",
+      "description": "All Settings Catalog policies targeting Windows",
+      "category": "Policies",
+      "tags": [
+        "settings catalog",
+        "windows",
+        "policy"
+      ],
+      "state": {
+        "resource": "configurationPolicies",
+        "selectedProps": [
+          "id",
+          "name",
+          "description",
+          "platforms",
+          "technologies",
+          "createdDateTime",
+          "isAssigned"
+        ],
+        "filters": [
+          {
+            "property": "platforms",
+            "operator": "eq",
+            "value": {
+              "raw": "'windows10'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "unassigned-config-policies",
+      "name": "Unassigned configuration policies",
+      "description": "Settings Catalog policies not assigned to any group",
+      "category": "Policies",
+      "tags": [
+        "policy",
+        "unassigned",
+        "cleanup"
+      ],
+      "state": {
+        "resource": "configurationPolicies",
+        "selectedProps": [
+          "id",
+          "name",
+          "platforms",
+          "technologies",
+          "createdDateTime",
+          "isAssigned"
+        ],
+        "filters": [
+          {
+            "property": "isAssigned",
+            "operator": "eq",
+            "value": {
+              "raw": "false"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "all-mobile-apps",
+      "name": "All published apps",
+      "description": "All apps in the published state",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "published"
+      ],
+      "state": {
+        "resource": "mobileApps",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "publisher",
+          "publishingState",
+          "isFeatured",
+          "isAssigned",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "publishingState",
+            "operator": "eq",
+            "value": {
+              "raw": "'published'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "unassigned-apps",
+      "name": "Unassigned apps",
+      "description": "Apps that exist but are not assigned to any group",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "unassigned",
+        "cleanup"
+      ],
+      "state": {
+        "resource": "mobileApps",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "publisher",
+          "publishingState",
+          "isAssigned",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "isAssigned",
+            "operator": "eq",
+            "value": {
+              "raw": "false"
+            }
+          },
+          {
+            "property": "publishingState",
+            "operator": "eq",
+            "value": {
+              "raw": "'published'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "audit-events-24h",
+      "name": "Audit events last 24 hours",
+      "description": "All Intune audit events from the past 24 hours",
+      "category": "Audit",
+      "tags": [
+        "audit",
+        "events",
+        "24h",
+        "recent"
+      ],
+      "state": {
+        "resource": "auditEvents",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "componentName",
+          "activity",
+          "activityDateTime",
+          "activityType",
+          "activityResult"
+        ],
+        "filters": [
+          {
+            "property": "activityDateTime",
+            "operator": "ge",
+            "value": {
+              "isRelative": true,
+              "relativeN": 24,
+              "relativeUnit": "h"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "audit-events-failures",
+      "name": "Failed audit events",
+      "description": "Audit events where the activity result was a failure",
+      "category": "Audit",
+      "tags": [
+        "audit",
+        "failure",
+        "errors"
+      ],
+      "state": {
+        "resource": "auditEvents",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "componentName",
+          "activity",
+          "activityDateTime",
+          "activityResult",
+          "correlationId"
+        ],
+        "filters": [
+          {
+            "property": "activityResult",
+            "operator": "eq",
+            "value": {
+              "raw": "'failure'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "supervised-ios",
+      "name": "Supervised iOS devices",
+      "description": "All supervised iOS/iPadOS devices",
+      "category": "Devices",
+      "tags": [
+        "ios",
+        "supervised",
+        "apple"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "osVersion",
+          "isSupervised",
+          "serialNumber",
+          "userPrincipalName"
+        ],
+        "filters": [
+          {
+            "property": "operatingSystem",
+            "operator": "eq",
+            "value": {
+              "raw": "'iOS'"
+            }
+          },
+          {
+            "property": "isSupervised",
+            "operator": "eq",
+            "value": {
+              "raw": "true"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "jamf-devices",
+      "name": "Jamf co-managed devices",
+      "description": "Devices managed via Jamf integration",
+      "category": "Devices",
+      "tags": [
+        "jamf",
+        "macos",
+        "comanagement"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "managementAgent",
+          "userPrincipalName",
+          "lastSyncDateTime"
+        ],
+        "filters": [
+          {
+            "property": "managementAgent",
+            "operator": "eq",
+            "value": {
+              "raw": "'jamf'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "autopilot-not-enrolled",
+      "name": "Autopilot devices with enrollment details",
+      "description": "Autopilot registered devices showing enrollment state and device details",
+      "category": "Autopilot",
+      "tags": [
+        "autopilot",
+        "enrollment",
+        "pending",
+        "devices"
+      ],
+      "state": {
+        "resource": "windowsAutopilotDeviceIdentities",
+        "selectedProps": [
+          "id",
+          "serialNumber",
+          "model",
+          "manufacturer",
+          "groupTag",
+          "enrollmentState",
+          "lastContactedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "health-scripts-global",
+      "name": "Microsoft global health scripts",
+      "description": "All built-in Microsoft device health scripts",
+      "category": "Devices",
+      "tags": [
+        "health scripts",
+        "proactive remediation",
+        "microsoft"
+      ],
+      "state": {
+        "resource": "deviceHealthScripts",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "publisher",
+          "version",
+          "isGlobalScript",
+          "createdDateTime"
+        ],
+        "filters": [
+          {
+            "property": "isGlobalScript",
+            "operator": "eq",
+            "value": {
+              "raw": "true"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "rbac-builtin-roles",
+      "name": "Built-in RBAC roles",
+      "description": "All built-in Intune role definitions",
+      "category": "RBAC",
+      "tags": [
+        "rbac",
+        "roles",
+        "permissions"
+      ],
+      "state": {
+        "resource": "roleDefinitions",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "isBuiltIn"
+        ],
+        "filters": [
+          {
+            "property": "isBuiltIn",
+            "operator": "eq",
+            "value": {
+              "raw": "true"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "macos-devices",
+      "name": "All macOS devices",
+      "description": "All enrolled macOS devices with sync status and ownership info",
+      "category": "Devices",
+      "tags": [
+        "macos",
+        "apple",
+        "devices"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "osVersion",
+          "serialNumber",
+          "userPrincipalName",
+          "lastSyncDateTime",
+          "managedDeviceOwnerType"
+        ],
+        "filters": [
+          {
+            "property": "operatingSystem",
+            "operator": "eq",
+            "value": {
+              "raw": "'macOS'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "android-devices",
+      "name": "All Android devices",
+      "description": "All enrolled Android devices across all management modes",
+      "category": "Devices",
+      "tags": [
+        "android",
+        "devices"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "osVersion",
+          "model",
+          "manufacturer",
+          "userPrincipalName",
+          "managedDeviceOwnerType",
+          "lastSyncDateTime"
+        ],
+        "filters": [
+          {
+            "property": "operatingSystem",
+            "operator": "eq",
+            "value": {
+              "raw": "'Android'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "devices-enrolled-7d",
+      "name": "Devices enrolled in last 7 days",
+      "description": "Recently enrolled devices to track onboarding progress",
+      "category": "Devices",
+      "tags": [
+        "enrollment",
+        "recent",
+        "onboarding"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "osVersion",
+          "userPrincipalName",
+          "enrolledDateTime",
+          "managedDeviceOwnerType",
+          "deviceEnrollmentType"
+        ],
+        "filters": [
+          {
+            "property": "lastSyncDateTime",
+            "operator": "ge",
+            "value": {
+              "isRelative": true,
+              "relativeN": 7,
+              "relativeUnit": "d"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "stale-devices-90d",
+      "name": "Devices not synced in 90 days",
+      "description": "Severely stale devices that likely need cleanup or retirement",
+      "category": "Devices",
+      "tags": [
+        "stale",
+        "sync",
+        "cleanup",
+        "housekeeping"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "osVersion",
+          "userPrincipalName",
+          "lastSyncDateTime",
+          "managedDeviceOwnerType"
+        ],
+        "filters": [
+          {
+            "property": "lastSyncDateTime",
+            "operator": "le",
+            "value": {
+              "isRelative": true,
+              "relativeN": 90,
+              "relativeUnit": "d"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "configmanager-comanaged",
+      "name": "Configuration Manager co-managed devices",
+      "description": "Devices co-managed with SCCM/ConfigMgr for workload migration tracking",
+      "category": "Devices",
+      "tags": [
+        "configmgr",
+        "sccm",
+        "comanagement"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "operatingSystem",
+          "osVersion",
+          "managementAgent",
+          "userPrincipalName",
+          "lastSyncDateTime"
+        ],
+        "filters": [
+          {
+            "property": "managementAgent",
+            "operator": "eq",
+            "value": {
+              "raw": "'configurationManagerClientMdm'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "detected-apps-windows",
+      "name": "Detected apps on Windows",
+      "description": "Applications discovered on Windows devices for software inventory",
+      "category": "Devices",
+      "tags": [
+        "detected-apps",
+        "windows",
+        "inventory"
+      ],
+      "state": {
+        "resource": "detectedApps",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "version",
+          "sizeInByte",
+          "deviceCount",
+          "publisher",
+          "platform"
+        ],
+        "filters": [
+          {
+            "property": "platform",
+            "operator": "eq",
+            "value": {
+              "raw": "'windows'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "malware-severe",
+      "name": "Severe malware detections",
+      "description": "Windows malware detections with severe or high severity",
+      "category": "Devices",
+      "tags": [
+        "malware",
+        "security",
+        "windows",
+        "threat"
+      ],
+      "state": {
+        "resource": "windowsMalwareInformation",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "severity",
+          "category",
+          "lastDetectionDateTime",
+          "additionalInformationUrl"
+        ],
+        "filters": [
+          {
+            "property": "severity",
+            "operator": "eq",
+            "value": {
+              "raw": "'severe'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "remote-actions-wipe",
+      "name": "Recent wipe actions",
+      "description": "All factory reset / wipe remote actions issued in the last 30 days",
+      "category": "Devices",
+      "tags": [
+        "remote-action",
+        "wipe",
+        "factory-reset",
+        "audit"
+      ],
+      "state": {
+        "resource": "remoteActionAudits",
+        "selectedProps": [
+          "id",
+          "deviceDisplayName",
+          "action",
+          "actionState",
+          "requestDateTime",
+          "initiatedByUserPrincipalName",
+          "deviceOwnerUserPrincipalName"
+        ],
+        "filters": [
+          {
+            "property": "action",
+            "operator": "eq",
+            "value": {
+              "raw": "'factoryReset'"
+            }
+          },
+          {
+            "property": "requestDateTime",
+            "operator": "ge",
+            "value": {
+              "isRelative": true,
+              "relativeN": 30,
+              "relativeUnit": "d"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "remote-actions-failed",
+      "name": "Failed remote actions",
+      "description": "Remote device actions that failed execution",
+      "category": "Devices",
+      "tags": [
+        "remote-action",
+        "failed",
+        "troubleshooting"
+      ],
+      "state": {
+        "resource": "remoteActionAudits",
+        "selectedProps": [
+          "id",
+          "deviceDisplayName",
+          "action",
+          "actionState",
+          "requestDateTime",
+          "initiatedByUserPrincipalName",
+          "deviceOwnerUserPrincipalName"
+        ],
+        "filters": [
+          {
+            "property": "actionState",
+            "operator": "eq",
+            "value": {
+              "raw": "'failed'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "compliance-state-summary",
+      "name": "Compliance policy device state summary",
+      "description": "Overall summary of device compliance states across the tenant",
+      "category": "Compliance",
+      "tags": [
+        "compliance",
+        "summary",
+        "overview"
+      ],
+      "state": {
+        "resource": "deviceCompliancePolicyDeviceStateSummary",
+        "selectedProps": [
+          "id",
+          "compliantDeviceCount",
+          "nonCompliantDeviceCount",
+          "errorDeviceCount",
+          "conflictDeviceCount",
+          "inGracePeriodCount",
+          "unknownDeviceCount",
+          "notApplicableDeviceCount"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "compliance-setting-summaries",
+      "name": "Compliance setting state summaries",
+      "description": "Per-setting compliance summary showing which settings have the most non-compliant devices",
+      "category": "Compliance",
+      "tags": [
+        "compliance",
+        "settings",
+        "summary"
+      ],
+      "state": {
+        "resource": "deviceCompliancePolicySettingStateSummaries",
+        "selectedProps": [
+          "id",
+          "setting",
+          "settingName",
+          "platformType",
+          "compliantDeviceCount",
+          "nonCompliantDeviceCount",
+          "errorDeviceCount",
+          "conflictDeviceCount"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "compliance-setting-windows",
+      "name": "Windows compliance setting summaries",
+      "description": "Compliance setting summaries filtered to Windows platform",
+      "category": "Compliance",
+      "tags": [
+        "compliance",
+        "settings",
+        "windows"
+      ],
+      "state": {
+        "resource": "deviceCompliancePolicySettingStateSummaries",
+        "selectedProps": [
+          "id",
+          "setting",
+          "settingName",
+          "platformType",
+          "compliantDeviceCount",
+          "nonCompliantDeviceCount",
+          "errorDeviceCount"
+        ],
+        "filters": [
+          {
+            "property": "platformType",
+            "operator": "eq",
+            "value": {
+              "raw": "'windows10AndLater'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "compliance-scripts",
+      "name": "All compliance scripts",
+      "description": "Custom compliance detection scripts used in policies",
+      "category": "Compliance",
+      "tags": [
+        "compliance",
+        "scripts",
+        "custom"
+      ],
+      "state": {
+        "resource": "deviceComplianceScripts",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "publisher",
+          "runAsAccount",
+          "enforceSignatureCheck",
+          "runAs32Bit",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "noncompliant-ios",
+      "name": "Non-compliant iOS devices",
+      "description": "All iOS devices currently out of compliance",
+      "category": "Compliance",
+      "tags": [
+        "compliance",
+        "ios",
+        "noncompliant"
+      ],
+      "state": {
+        "resource": "managedDevices",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "complianceState",
+          "osVersion",
+          "userPrincipalName",
+          "lastSyncDateTime",
+          "isSupervised"
+        ],
+        "filters": [
+          {
+            "property": "operatingSystem",
+            "operator": "eq",
+            "value": {
+              "raw": "'iOS'"
+            }
+          },
+          {
+            "property": "complianceState",
+            "operator": "eq",
+            "value": {
+              "raw": "'noncompliant'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "group-policy-configurations",
+      "name": "All administrative templates (Group Policy)",
+      "description": "All imported Group Policy configurations (ADMX templates)",
+      "category": "Configuration",
+      "tags": [
+        "group-policy",
+        "admx",
+        "templates"
+      ],
+      "state": {
+        "resource": "groupPolicyConfigurations",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "security-baselines",
+      "name": "Security baseline templates",
+      "description": "All security baseline templates including deprecated versions",
+      "category": "Configuration",
+      "tags": [
+        "security",
+        "baselines",
+        "templates"
+      ],
+      "state": {
+        "resource": "templates",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "versionInfo",
+          "isDeprecated",
+          "templateType",
+          "intentCount"
+        ],
+        "filters": [
+          {
+            "property": "templateType",
+            "operator": "eq",
+            "value": {
+              "raw": "'securityBaseline'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "security-baseline-intents",
+      "name": "Security baseline policies (intents)",
+      "description": "All deployed security baseline policy instances",
+      "category": "Configuration",
+      "tags": [
+        "security",
+        "baselines",
+        "policies",
+        "intents"
+      ],
+      "state": {
+        "resource": "intents",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "isAssigned",
+          "templateId",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "unassigned-intents",
+      "name": "Unassigned security intents",
+      "description": "Security baseline intents not assigned to any group -- candidates for cleanup",
+      "category": "Configuration",
+      "tags": [
+        "intents",
+        "unassigned",
+        "cleanup"
+      ],
+      "state": {
+        "resource": "intents",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "isAssigned",
+          "templateId",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "isAssigned",
+            "operator": "eq",
+            "value": {
+              "raw": "false"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "assignment-filters-windows",
+      "name": "Windows assignment filters",
+      "description": "Assignment filters targeting Windows 10 and later platforms",
+      "category": "Configuration",
+      "tags": [
+        "assignment-filters",
+        "windows",
+        "targeting"
+      ],
+      "state": {
+        "resource": "assignmentFilters",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "platform",
+          "rule",
+          "assignmentFilterManagementType",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "platform",
+            "operator": "eq",
+            "value": {
+              "raw": "'windows10AndLater'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "all-assignment-filters",
+      "name": "All assignment filters",
+      "description": "Complete list of assignment filters across all platforms",
+      "category": "Configuration",
+      "tags": [
+        "assignment-filters",
+        "all",
+        "targeting"
+      ],
+      "state": {
+        "resource": "assignmentFilters",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "platform",
+          "rule",
+          "assignmentFilterManagementType",
+          "createdDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "configuration-policies-macos",
+      "name": "macOS configuration policies",
+      "description": "Settings Catalog policies targeting macOS",
+      "category": "Configuration",
+      "tags": [
+        "settings-catalog",
+        "macos",
+        "policy"
+      ],
+      "state": {
+        "resource": "configurationPolicies",
+        "selectedProps": [
+          "id",
+          "name",
+          "description",
+          "platforms",
+          "technologies",
+          "createdDateTime",
+          "isAssigned",
+          "settingCount"
+        ],
+        "filters": [
+          {
+            "property": "platforms",
+            "operator": "eq",
+            "value": {
+              "raw": "'macOS'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "shell-scripts",
+      "name": "All macOS shell scripts",
+      "description": "Shell scripts deployed to macOS devices",
+      "category": "Scripts",
+      "tags": [
+        "scripts",
+        "macos",
+        "shell",
+        "bash"
+      ],
+      "state": {
+        "resource": "deviceShellScripts",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "fileName",
+          "runAsAccount",
+          "retryCount",
+          "executionFrequency",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "custom-attribute-scripts",
+      "name": "Custom attribute shell scripts",
+      "description": "macOS custom attribute scripts for device inventory extension",
+      "category": "Scripts",
+      "tags": [
+        "scripts",
+        "macos",
+        "custom-attributes",
+        "inventory"
+      ],
+      "state": {
+        "resource": "deviceCustomAttributeShellScripts",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "fileName",
+          "customAttributeName",
+          "customAttributeType",
+          "runAsAccount",
+          "createdDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "powershell-scripts-system",
+      "name": "PowerShell scripts running as System",
+      "description": "PowerShell scripts configured to run in system context",
+      "category": "Scripts",
+      "tags": [
+        "scripts",
+        "powershell",
+        "system",
+        "windows"
+      ],
+      "state": {
+        "resource": "deviceManagementScripts",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "runAsAccount",
+          "enforceSignatureCheck",
+          "runAs32Bit",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "runAsAccount",
+            "operator": "eq",
+            "value": {
+              "raw": "'system'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "custom-health-scripts",
+      "name": "Custom (non-Microsoft) health scripts",
+      "description": "Proactive remediation scripts created by your organization",
+      "category": "Scripts",
+      "tags": [
+        "health-scripts",
+        "proactive-remediation",
+        "custom"
+      ],
+      "state": {
+        "resource": "deviceHealthScripts",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "publisher",
+          "version",
+          "isGlobalScript",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "isGlobalScript",
+            "operator": "eq",
+            "value": {
+              "raw": "false"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "app-categories",
+      "name": "All app categories",
+      "description": "Mobile app categories for organizing the app catalog",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "categories",
+        "organization"
+      ],
+      "state": {
+        "resource": "mobileAppCategories",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "app-configurations",
+      "name": "All app configuration policies",
+      "description": "Mobile app configuration policies for managed devices",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "configuration",
+        "policies"
+      ],
+      "state": {
+        "resource": "mobileAppConfigurations",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "createdDateTime",
+          "lastModifiedDateTime",
+          "version",
+          "targetedMobileApps"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "featured-apps",
+      "name": "Featured apps",
+      "description": "Apps marked as featured in the Company Portal",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "featured",
+        "company-portal"
+      ],
+      "state": {
+        "resource": "mobileApps",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "publisher",
+          "publishingState",
+          "isFeatured",
+          "isAssigned",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "isFeatured",
+            "operator": "eq",
+            "value": {
+              "raw": "true"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "apps-by-publisher",
+      "name": "Apps by publisher (Microsoft)",
+      "description": "All apps published by Microsoft -- edit filter to change publisher",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "publisher",
+        "microsoft"
+      ],
+      "state": {
+        "resource": "mobileApps",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "publisher",
+          "publishingState",
+          "isAssigned",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "publisher",
+            "operator": "eq",
+            "value": {
+              "raw": "'Microsoft Corporation'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "android-app-protection",
+      "name": "Android app protection policies",
+      "description": "MAM policies for Android devices including PIN and data protection settings",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "mam",
+        "android",
+        "protection"
+      ],
+      "state": {
+        "resource": "androidManagedAppProtections",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "isAssigned",
+          "pinRequired",
+          "screenCaptureBlocked",
+          "dataBackupBlocked",
+          "deviceComplianceRequired",
+          "deployedAppCount",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "ios-app-protection",
+      "name": "iOS app protection policies",
+      "description": "MAM policies for iOS devices including PIN, FaceID, and encryption settings",
+      "category": "Apps",
+      "tags": [
+        "apps",
+        "mam",
+        "ios",
+        "protection"
+      ],
+      "state": {
+        "resource": "iosManagedAppProtections",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "isAssigned",
+          "pinRequired",
+          "faceIdBlocked",
+          "appDataEncryptionType",
+          "dataBackupBlocked",
+          "deviceComplianceRequired",
+          "deployedAppCount",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "vpp-tokens-expiring",
+      "name": "Apple VPP tokens",
+      "description": "All Apple Volume Purchase Program tokens with status and expiration",
+      "category": "Apps",
+      "tags": [
+        "vpp",
+        "apple",
+        "tokens",
+        "licensing"
+      ],
+      "state": {
+        "resource": "vppTokens",
+        "selectedProps": [
+          "id",
+          "organizationName",
+          "appleId",
+          "state",
+          "vppTokenAccountType",
+          "expirationDateTime",
+          "lastSyncDateTime",
+          "lastSyncStatus",
+          "automaticallyUpdateApps",
+          "countryOrRegion"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "enrollment-configurations",
+      "name": "All enrollment configurations",
+      "description": "Device enrollment restriction and limit configurations",
+      "category": "Enrollment",
+      "tags": [
+        "enrollment",
+        "restrictions",
+        "configurations"
+      ],
+      "state": {
+        "resource": "deviceEnrollmentConfigurations",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "priority",
+          "version",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "dep-onboarding-tokens",
+      "name": "Apple DEP enrollment tokens",
+      "description": "Apple Device Enrollment Program tokens and their sync status",
+      "category": "Enrollment",
+      "tags": [
+        "dep",
+        "apple",
+        "enrollment",
+        "tokens"
+      ],
+      "state": {
+        "resource": "depOnboardingSettings",
+        "selectedProps": [
+          "id",
+          "appleIdentifier",
+          "tokenName",
+          "tokenType",
+          "tokenExpirationDateTime",
+          "lastSyncDateTime",
+          "lastSyncTriggeredDateTime",
+          "dataSharingConsentGranted"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "autopilot-deployment-profiles",
+      "name": "Autopilot deployment profiles",
+      "description": "All Windows Autopilot deployment profiles and their configuration",
+      "category": "Enrollment",
+      "tags": [
+        "autopilot",
+        "profiles",
+        "deployment",
+        "windows"
+      ],
+      "state": {
+        "resource": "windowsAutopilotDeploymentProfiles",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "deviceType",
+          "enableWhiteGlove",
+          "hardwareHashExtractionEnabled",
+          "deviceNameTemplate",
+          "locale",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "autopilot-events-failed",
+      "name": "Failed Autopilot deployment events",
+      "description": "Autopilot events where deployment failed for troubleshooting",
+      "category": "Enrollment",
+      "tags": [
+        "autopilot",
+        "deployment",
+        "failed",
+        "troubleshooting"
+      ],
+      "state": {
+        "resource": "autopilotEvents",
+        "selectedProps": [
+          "id",
+          "managedDeviceName",
+          "deviceSerialNumber",
+          "deploymentState",
+          "enrollmentState",
+          "userPrincipalName",
+          "windowsAutopilotDeploymentProfileDisplayName",
+          "eventDateTime",
+          "deploymentDuration",
+          "osVersion"
+        ],
+        "filters": [
+          {
+            "property": "deploymentState",
+            "operator": "eq",
+            "value": {
+              "raw": "'failure'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "autopilot-events-recent",
+      "name": "Autopilot events last 7 days",
+      "description": "All Autopilot deployment events from the past week",
+      "category": "Enrollment",
+      "tags": [
+        "autopilot",
+        "events",
+        "recent",
+        "deployment"
+      ],
+      "state": {
+        "resource": "autopilotEvents",
+        "selectedProps": [
+          "id",
+          "managedDeviceName",
+          "deviceSerialNumber",
+          "deploymentState",
+          "enrollmentState",
+          "userPrincipalName",
+          "windowsAutopilotDeploymentProfileDisplayName",
+          "eventDateTime",
+          "deploymentDuration",
+          "deploymentTotalDuration"
+        ],
+        "filters": [
+          {
+            "property": "eventDateTime",
+            "operator": "ge",
+            "value": {
+              "isRelative": true,
+              "relativeN": 7,
+              "relativeUnit": "d"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "feature-update-profiles",
+      "name": "Windows feature update profiles",
+      "description": "All Windows feature update deployment profiles",
+      "category": "Windows Updates",
+      "tags": [
+        "windows-updates",
+        "feature-update",
+        "profiles"
+      ],
+      "state": {
+        "resource": "windowsFeatureUpdateProfiles",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "featureUpdateVersion",
+          "endOfSupportDate",
+          "deployableContentDisplayName",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "quality-update-profiles",
+      "name": "Windows quality update profiles",
+      "description": "All Windows quality (cumulative) update expedite profiles",
+      "category": "Windows Updates",
+      "tags": [
+        "windows-updates",
+        "quality-update",
+        "expedite"
+      ],
+      "state": {
+        "resource": "windowsQualityUpdateProfiles",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "releaseDateDisplayName",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "driver-update-profiles",
+      "name": "Windows driver update profiles",
+      "description": "All Windows driver update management profiles",
+      "category": "Windows Updates",
+      "tags": [
+        "windows-updates",
+        "driver-update",
+        "profiles"
+      ],
+      "state": {
+        "resource": "windowsDriverUpdateProfiles",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "approvalType",
+          "inventorySyncState",
+          "deploymentDeferralInDays",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "driver-update-auto-approval",
+      "name": "Auto-approved driver update profiles",
+      "description": "Driver update profiles with automatic approval enabled",
+      "category": "Windows Updates",
+      "tags": [
+        "windows-updates",
+        "driver-update",
+        "auto-approval"
+      ],
+      "state": {
+        "resource": "windowsDriverUpdateProfiles",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "approvalType",
+          "inventorySyncState",
+          "deploymentDeferralInDays"
+        ],
+        "filters": [
+          {
+            "property": "approvalType",
+            "operator": "eq",
+            "value": {
+              "raw": "'automatic'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "rbac-custom-roles",
+      "name": "Custom RBAC roles",
+      "description": "Custom role definitions created by your organization",
+      "category": "RBAC",
+      "tags": [
+        "rbac",
+        "roles",
+        "custom"
+      ],
+      "state": {
+        "resource": "roleDefinitions",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "isBuiltIn"
+        ],
+        "filters": [
+          {
+            "property": "isBuiltIn",
+            "operator": "eq",
+            "value": {
+              "raw": "false"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "rbac-role-assignments",
+      "name": "All role assignments",
+      "description": "All RBAC role assignments in the tenant",
+      "category": "RBAC",
+      "tags": [
+        "rbac",
+        "assignments",
+        "permissions"
+      ],
+      "state": {
+        "resource": "roleAssignments",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "resourceScopes"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "rbac-scope-tags",
+      "name": "All scope tags",
+      "description": "RBAC scope tags for delegated administration",
+      "category": "RBAC",
+      "tags": [
+        "rbac",
+        "scope-tags",
+        "delegation"
+      ],
+      "state": {
+        "resource": "roleScopeTags",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "isBuiltIn"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "mtd-connectors",
+      "name": "Mobile Threat Defense connectors",
+      "description": "All MTD partner connectors and their enablement status",
+      "category": "Partners",
+      "tags": [
+        "mtd",
+        "threat-defense",
+        "connectors",
+        "security"
+      ],
+      "state": {
+        "resource": "mobileThreatDefenseConnectors",
+        "selectedProps": [
+          "id",
+          "partnerState",
+          "androidEnabled",
+          "iosEnabled",
+          "windowsEnabled",
+          "lastHeartbeatDateTime",
+          "partnerUnresponsivenessThresholdInDays",
+          "microsoftDefenderForEndpointAttachEnabled"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "device-management-partners",
+      "name": "Device management partners",
+      "description": "Third-party device management partner integrations",
+      "category": "Partners",
+      "tags": [
+        "partners",
+        "device-management",
+        "integration"
+      ],
+      "state": {
+        "resource": "deviceManagementPartners",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "partnerState",
+          "partnerAppType",
+          "isConfigured",
+          "lastHeartbeatDateTime",
+          "singleTenantAppId"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "exchange-connectors",
+      "name": "Exchange connectors",
+      "description": "Exchange ActiveSync connectors and their connection status",
+      "category": "Partners",
+      "tags": [
+        "exchange",
+        "connectors",
+        "eas"
+      ],
+      "state": {
+        "resource": "exchangeConnectors",
+        "selectedProps": [
+          "id",
+          "serverName",
+          "connectorServerName",
+          "exchangeConnectorType",
+          "status",
+          "version",
+          "lastSyncDateTime",
+          "exchangeOrganization"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "notification-templates",
+      "name": "Notification message templates",
+      "description": "Email notification templates used in compliance actions",
+      "category": "Notifications",
+      "tags": [
+        "notifications",
+        "templates",
+        "compliance"
+      ],
+      "state": {
+        "resource": "notificationMessageTemplates",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "defaultLocale",
+          "brandingOptions",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "branding-profiles",
+      "name": "Intune branding profiles",
+      "description": "Company Portal branding and customization profiles",
+      "category": "Notifications",
+      "tags": [
+        "branding",
+        "company-portal",
+        "customization"
+      ],
+      "state": {
+        "resource": "intuneBrandingProfiles",
+        "selectedProps": [
+          "id",
+          "profileName",
+          "profileDescription",
+          "isDefaultProfile",
+          "displayName",
+          "contactITName",
+          "contactITEmailAddress",
+          "createdDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "wip-app-learning",
+      "name": "WIP app learning summaries",
+      "description": "Windows Information Protection app learning data for policy refinement",
+      "category": "Security",
+      "tags": [
+        "wip",
+        "security",
+        "app-learning"
+      ],
+      "state": {
+        "resource": "windowsInformationProtectionAppLearningSummaries",
+        "selectedProps": [
+          "id",
+          "applicationName",
+          "applicationType",
+          "deviceCount"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "wip-network-learning",
+      "name": "WIP network learning summaries",
+      "description": "Windows Information Protection network learning data showing accessed URLs",
+      "category": "Security",
+      "tags": [
+        "wip",
+        "security",
+        "network-learning"
+      ],
+      "state": {
+        "resource": "windowsInformationProtectionNetworkLearningSummaries",
+        "selectedProps": [
+          "id",
+          "url",
+          "deviceCount"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "endpoint-analytics-overview",
+      "name": "Endpoint Analytics overview",
+      "description": "Overall Endpoint Analytics scores for the organization",
+      "category": "Reporting",
+      "tags": [
+        "endpoint-analytics",
+        "overview",
+        "scores"
+      ],
+      "state": {
+        "resource": "userExperienceAnalyticsOverview",
+        "selectedProps": [
+          "id",
+          "overallScore",
+          "deviceBootPerformanceOverallScore",
+          "bestPracticesOverallScore",
+          "appHealthOverallScore",
+          "resourcePerformanceOverallScore",
+          "batteryHealthOverallScore",
+          "workFromAnywhereOverallScore"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "device-performance-needs-attention",
+      "name": "Devices needing attention (performance)",
+      "description": "Devices with performance health status flagged as needs attention",
+      "category": "Reporting",
+      "tags": [
+        "endpoint-analytics",
+        "performance",
+        "needs-attention"
+      ],
+      "state": {
+        "resource": "userExperienceAnalyticsDevicePerformance",
+        "selectedProps": [
+          "id",
+          "deviceName",
+          "model",
+          "manufacturer",
+          "healthStatus",
+          "coreBootTimeInMs",
+          "coreLoginTimeInMs",
+          "startupPerformanceScore",
+          "averageBlueScreens",
+          "averageRestarts"
+        ],
+        "filters": [
+          {
+            "property": "healthStatus",
+            "operator": "eq",
+            "value": {
+              "raw": "'needsAttention'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "app-health-performance",
+      "name": "App health application performance",
+      "description": "Application crash and hang data from Endpoint Analytics for reliability analysis",
+      "category": "Reporting",
+      "tags": [
+        "endpoint-analytics",
+        "app-health",
+        "crashes",
+        "reliability"
+      ],
+      "state": {
+        "resource": "userExperienceAnalyticsAppHealthApplicationPerformance",
+        "selectedProps": [
+          "id",
+          "appDisplayName",
+          "appPublisher",
+          "appName",
+          "appCrashCount",
+          "appHangCount",
+          "meanTimeToFailureInMinutes",
+          "activeDeviceCount",
+          "appHealthScore",
+          "appHealthStatus"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "model-scores",
+      "name": "Endpoint Analytics model scores",
+      "description": "Performance scores grouped by device model for hardware planning",
+      "category": "Reporting",
+      "tags": [
+        "endpoint-analytics",
+        "models",
+        "scores",
+        "hardware"
+      ],
+      "state": {
+        "resource": "userExperienceAnalyticsModelScores",
+        "selectedProps": [
+          "id",
+          "model",
+          "manufacturer",
+          "modelDeviceCount",
+          "endpointAnalyticsScore",
+          "startupPerformanceScore",
+          "appReliabilityScore",
+          "workFromAnywhereScore",
+          "batteryHealthScore",
+          "healthStatus"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "troubleshooting-events-7d",
+      "name": "Troubleshooting events last 7 days",
+      "description": "Recent troubleshooting events for diagnosing enrollment and sync issues",
+      "category": "Troubleshooting",
+      "tags": [
+        "troubleshooting",
+        "events",
+        "recent"
+      ],
+      "state": {
+        "resource": "troubleshootingEvents",
+        "selectedProps": [
+          "id",
+          "eventDateTime",
+          "correlationId"
+        ],
+        "filters": [
+          {
+            "property": "eventDateTime",
+            "operator": "ge",
+            "value": {
+              "isRelative": true,
+              "relativeN": 7,
+              "relativeUnit": "d"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "app-troubleshooting-events",
+      "name": "Mobile app troubleshooting events",
+      "description": "App installation and management troubleshooting events",
+      "category": "Troubleshooting",
+      "tags": [
+        "troubleshooting",
+        "apps",
+        "installation"
+      ],
+      "state": {
+        "resource": "mobileAppTroubleshootingEvents",
+        "selectedProps": [
+          "id",
+          "eventDateTime",
+          "correlationId",
+          "deviceId",
+          "userId",
+          "applicationId",
+          "managedDeviceIdentifier"
+        ],
+        "filters": [
+          {
+            "property": "eventDateTime",
+            "operator": "ge",
+            "value": {
+              "isRelative": true,
+              "relativeN": 7,
+              "relativeUnit": "d"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "tunnel-sites",
+      "name": "Microsoft Tunnel sites",
+      "description": "All Microsoft Tunnel Gateway sites and their configuration",
+      "category": "Tunnel",
+      "tags": [
+        "tunnel",
+        "vpn",
+        "sites"
+      ],
+      "state": {
+        "resource": "microsoftTunnelSites",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "publicAddress",
+          "internalNetworkProbeUrl",
+          "upgradeAutomatically",
+          "upgradeWindowStartTime",
+          "upgradeWindowEndTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "tunnel-configurations",
+      "name": "Microsoft Tunnel configurations",
+      "description": "Server configurations for Microsoft Tunnel Gateway",
+      "category": "Tunnel",
+      "tags": [
+        "tunnel",
+        "vpn",
+        "configurations"
+      ],
+      "state": {
+        "resource": "microsoftTunnelConfigurations",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "network",
+          "dnsServers",
+          "defaultDomainSuffix",
+          "listenPort",
+          "lastUpdateDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "cloud-pcs-all",
+      "name": "All Cloud PCs",
+      "description": "Complete inventory of Windows 365 Cloud PCs",
+      "category": "Cloud PC",
+      "tags": [
+        "cloud-pc",
+        "windows365",
+        "inventory"
+      ],
+      "state": {
+        "resource": "cloudPCs",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "status",
+          "userPrincipalName",
+          "provisioningPolicyName",
+          "servicePlanName",
+          "provisioningType",
+          "osVersion",
+          "managedDeviceName",
+          "lastModifiedDateTime"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "cloud-pcs-failed",
+      "name": "Failed Cloud PC provisioning",
+      "description": "Cloud PCs that failed provisioning and need attention",
+      "category": "Cloud PC",
+      "tags": [
+        "cloud-pc",
+        "windows365",
+        "failed",
+        "provisioning"
+      ],
+      "state": {
+        "resource": "cloudPCs",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "status",
+          "userPrincipalName",
+          "provisioningPolicyName",
+          "servicePlanName",
+          "imageDisplayName",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "status",
+            "operator": "eq",
+            "value": {
+              "raw": "'failed'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "cloud-pc-provisioning-policies",
+      "name": "Cloud PC provisioning policies",
+      "description": "All Windows 365 provisioning policies and their image settings",
+      "category": "Cloud PC",
+      "tags": [
+        "cloud-pc",
+        "windows365",
+        "provisioning",
+        "policies"
+      ],
+      "state": {
+        "resource": "cloudPCProvisioningPolicies",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "description",
+          "provisioningType",
+          "imageDisplayName",
+          "imageType",
+          "cloudPcGroupDisplayName",
+          "cloudPcNamingTemplate",
+          "enableSingleSignOn"
+        ],
+        "filters": [],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "cloud-pcs-grace-period",
+      "name": "Cloud PCs in grace period",
+      "description": "Cloud PCs in grace period that will be deprovisioned if not resolved",
+      "category": "Cloud PC",
+      "tags": [
+        "cloud-pc",
+        "windows365",
+        "grace-period"
+      ],
+      "state": {
+        "resource": "cloudPCs",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "status",
+          "userPrincipalName",
+          "provisioningPolicyName",
+          "servicePlanName",
+          "gracePeriodEndDateTime",
+          "lastModifiedDateTime"
+        ],
+        "filters": [
+          {
+            "property": "status",
+            "operator": "eq",
+            "value": {
+              "raw": "'inGracePeriod'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "v1.0"
+      }
+    },
+    {
+      "id": "audit-events-apps",
+      "name": "Audit events for app management",
+      "description": "Audit trail of app-related changes in Intune",
+      "category": "Audit",
+      "tags": [
+        "audit",
+        "apps",
+        "changes"
+      ],
+      "state": {
+        "resource": "auditEvents",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "componentName",
+          "activity",
+          "activityDateTime",
+          "activityType",
+          "activityResult"
+        ],
+        "filters": [
+          {
+            "property": "componentName",
+            "operator": "eq",
+            "value": {
+              "raw": "'MobileApp'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    },
+    {
+      "id": "audit-events-compliance",
+      "name": "Audit events for compliance policies",
+      "description": "Audit trail of compliance policy changes",
+      "category": "Audit",
+      "tags": [
+        "audit",
+        "compliance",
+        "changes"
+      ],
+      "state": {
+        "resource": "auditEvents",
+        "selectedProps": [
+          "id",
+          "displayName",
+          "componentName",
+          "activity",
+          "activityDateTime",
+          "activityType",
+          "activityResult"
+        ],
+        "filters": [
+          {
+            "property": "componentName",
+            "operator": "eq",
+            "value": {
+              "raw": "'Compliance'"
+            }
+          }
+        ],
+        "top": 999,
+        "skip": 0,
+        "apiVersion": "beta"
+      }
+    }
+  ]
+}

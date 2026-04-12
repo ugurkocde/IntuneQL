@@ -1,0 +1,136 @@
+name: Process Community Query
+on:
+  issues:
+    types: [labeled]
+
+jobs:
+  process-query:
+    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'community-query')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.25'
+
+      - name: Parse issue body
+        id: parse
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          # Extract structured form fields from the GitHub issue form body.
+          # GitHub issue forms render as: ### Label\n\nValue\n\n### Next Label ...
+
+          QUERY_NAME=$(echo "$ISSUE_BODY" | sed -n '/### Query Name/{n;/^$/d;n;p;}' | head -1 | xargs)
+          QUERY_DESC=$(echo "$ISSUE_BODY" | sed -n '/### Description/{n;/^$/d;n;p;}' | head -1 | xargs)
+          QUERY_CAT=$(echo "$ISSUE_BODY" | sed -n '/### Category/{n;/^$/d;n;p;}' | head -1 | xargs)
+          QUERY_TAGS=$(echo "$ISSUE_BODY" | sed -n '/### Tags/{n;/^$/d;n;p;}' | head -1 | xargs)
+
+          # Extract multi-line JSON block between ### Query JSON and the next ### or EOF
+          QUERY_JSON=$(echo "$ISSUE_BODY" | sed -n '/### Query JSON/,/^### /{ /### Query JSON/d; /^### /d; /^```/d; p; }' | sed '/^$/d')
+
+          echo "query-name<<ENDOFNAME" >> "$GITHUB_OUTPUT"
+          echo "$QUERY_NAME" >> "$GITHUB_OUTPUT"
+          echo "ENDOFNAME" >> "$GITHUB_OUTPUT"
+
+          echo "query-description<<ENDOFDESC" >> "$GITHUB_OUTPUT"
+          echo "$QUERY_DESC" >> "$GITHUB_OUTPUT"
+          echo "ENDOFDESC" >> "$GITHUB_OUTPUT"
+
+          echo "query-category<<ENDOFCAT" >> "$GITHUB_OUTPUT"
+          echo "$QUERY_CAT" >> "$GITHUB_OUTPUT"
+          echo "ENDOFCAT" >> "$GITHUB_OUTPUT"
+
+          echo "query-tags<<ENDOFTAGS" >> "$GITHUB_OUTPUT"
+          echo "$QUERY_TAGS" >> "$GITHUB_OUTPUT"
+          echo "ENDOFTAGS" >> "$GITHUB_OUTPUT"
+
+          echo "query-json<<ENDOFJSON" >> "$GITHUB_OUTPUT"
+          echo "$QUERY_JSON" >> "$GITHUB_OUTPUT"
+          echo "ENDOFJSON" >> "$GITHUB_OUTPUT"
+
+      - name: Validate query
+        id: validate
+        env:
+          QUERY_JSON: ${{ steps.parse.outputs.query-json }}
+        run: |
+          cd tui
+          echo "$QUERY_JSON" | go run ./cmd/validate-query/main.go
+
+      - name: Append to community-queries.json
+        if: steps.validate.outcome == 'success'
+        env:
+          QUERY_NAME: ${{ steps.parse.outputs.query-name }}
+          QUERY_DESC: ${{ steps.parse.outputs.query-description }}
+          QUERY_CAT: ${{ steps.parse.outputs.query-category }}
+          QUERY_TAGS: ${{ steps.parse.outputs.query-tags }}
+          QUERY_JSON: ${{ steps.parse.outputs.query-json }}
+          CONTRIBUTOR: ${{ github.event.issue.user.login }}
+        run: |
+          SLUG=$(echo "$QUERY_NAME" | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]/-/g' | sed 's/--*/-/g' | sed 's/^-//;s/-$//')
+          SHORT_UUID=$(uuidgen | tr '[:upper:]' '[:lower:]' | cut -c1-8)
+          QUERY_ID="community-${SLUG}-${SHORT_UUID}"
+          CONTRIBUTED_AT=$(date -u +"%Y-%m-%dT%H:%M:%SZ")
+
+          IFS=',' read -ra TAG_ARRAY <<< "$QUERY_TAGS"
+          TAGS_JSON=$(printf '%s\n' "${TAG_ARRAY[@]}" | sed 's/^ *//;s/ *$//' | jq -R . | jq -s .)
+
+          ENTRY=$(jq -n \
+            --arg id "$QUERY_ID" \
+            --arg name "$QUERY_NAME" \
+            --arg desc "$QUERY_DESC" \
+            --arg cat "$QUERY_CAT" \
+            --argjson tags "$TAGS_JSON" \
+            --arg contributor "$CONTRIBUTOR" \
+            --arg contributedAt "$CONTRIBUTED_AT" \
+            --argjson queryState "$QUERY_JSON" \
+            '{
+              id: $id,
+              name: $name,
+              description: $desc,
+              category: $cat,
+              tags: $tags,
+              source: "community",
+              contributor: $contributor,
+              contributedAt: $contributedAt,
+              queryState: $queryState
+            }')
+
+          COMMUNITY_FILE="tui/internal/library/community-queries.json"
+          jq --argjson entry "$ENTRY" '.queries += [$entry]' "$COMMUNITY_FILE" > tmp.json && mv tmp.json "$COMMUNITY_FILE"
+          jq '.' "$COMMUNITY_FILE" > tmp.json && mv tmp.json "$COMMUNITY_FILE"
+
+      - name: Commit and push
+        if: steps.validate.outcome == 'success'
+        env:
+          QUERY_NAME: ${{ steps.parse.outputs.query-name }}
+          CONTRIBUTOR: ${{ github.event.issue.user.login }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add tui/internal/library/community-queries.json
+          git commit -m "Add community query: ${QUERY_NAME} (from @${CONTRIBUTOR})"
+          git push
+
+      - name: Close issue
+        if: steps.validate.outcome == 'success'
+        uses: peter-evans/close-issue@v3
+        with:
+          comment: |
+            Your query has been added to the IntuneQL community library.
+            It will be available in the next release.
+
+      - name: Report validation failure
+        if: steps.validate.outcome == 'failure'
+        env:
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue comment "$ISSUE_NUMBER" --body "Validation failed. Please fix the issues and update your submission."
+          gh issue edit "$ISSUE_NUMBER" --remove-label approved

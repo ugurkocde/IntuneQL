@@ -1,0 +1,74 @@
+name: Community Query Submission
+description: Submit an IntuneQL query for the community library
+title: "[Query] "
+labels: ["community-query"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a query to the IntuneQL community library. After review, approved queries ship with the next release.
+  - type: input
+    id: query-name
+    attributes:
+      label: Query Name
+      description: Short descriptive name for this query
+      placeholder: "e.g., Windows devices with low storage"
+    validations:
+      required: true
+  - type: textarea
+    id: query-description
+    attributes:
+      label: Description
+      description: What does this query find? When would an admin use it?
+      placeholder: "Finds all Windows managed devices with less than 10GB free storage..."
+    validations:
+      required: true
+  - type: dropdown
+    id: query-category
+    attributes:
+      label: Category
+      options:
+        - Devices
+        - Compliance
+        - Configuration
+        - Scripts
+        - Apps
+        - Enrollment
+        - Windows Updates
+        - RBAC
+        - Partners
+        - Notifications
+        - Security
+        - Reporting
+        - Troubleshooting
+        - Tunnel
+        - Cloud PC
+    validations:
+      required: true
+  - type: input
+    id: query-tags
+    attributes:
+      label: Tags
+      description: Comma-separated tags for search
+      placeholder: "windows, storage, housekeeping"
+    validations:
+      required: true
+  - type: textarea
+    id: query-json
+    attributes:
+      label: Query JSON
+      description: "The query state as JSON. Must reference a valid resource and properties from the IntuneQL schema."
+      render: json
+      placeholder: |
+        {
+          "resource": "managedDevices",
+          "selectedProps": ["id", "deviceName", "freeStorageSpaceInBytes"],
+          "filters": [
+            { "property": "operatingSystem", "operator": "eq", "value": { "raw": "'Windows'" } }
+          ],
+          "top": 999,
+          "skip": 0,
+          "apiVersion": "beta"
+        }
+    validations:
+      required: true
